@@ -1,10 +1,10 @@
 name: 情绪分采集与出分
 
 # 2026-12-15 重构：
-#   1. 东财匿名会话深页限制（第 6 页起空列表/滑块），改为每轮抓最新 5 页（覆盖最近 4~5 小时），
+#   1. 东财匿名会话深页限制（第 6 页起空列表/滑块），改为每轮抓最新 5 页（约 400 条），每 20 分钟一轮，
 #      按发帖日期归档到 raw_days/YYYYMMDD.json，去重合并；
 #   2. GitHub 定时器在 fork 上极不可靠（实测每天只跑一次且延迟 10+ 小时），
-#      改用“自链式触发”：每轮结束后用 GITHUB_TOKEN 调 workflow_dispatch 唤醒下一轮（间隔 2.5h），
+#      改用“自链式触发”：每轮结束后用 GITHUB_TOKEN 调 workflow_dispatch 唤醒下一轮（间隔 20min，覆盖高峰流量），
 #      cron 只作为兼容兼盘。
 on:
   schedule:
@@ -124,11 +124,11 @@ jobs:
     needs: [collect]
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 40
     steps:
-      - name: 等待 2.5 小时后自链式触发下一轮（不依赖 GitHub 定时器）
+      - name: 等待 20 分钟后自链式触发下一轮（不依赖 GitHub 定时器，高峰时段不漏帖）
         run: |
-          sleep 9000
+          sleep 1200
           curl -sS -X POST \
             -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
             -H "Accept: application/vnd.github+json" \
