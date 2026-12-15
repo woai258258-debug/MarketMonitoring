@@ -7,6 +7,14 @@ name: 情绪分采集与出分
 on:
   schedule:
     - cron: '*/30 * * * *'   # 每 30 分钟增量采集（顺带判断是否需要出分）
+  push:
+    branches: [main]
+    paths-ignore:            # 数据提交不触发，避免采集→提交→再采集的死循环
+      - 'raw_days/**'
+      - 'data.json'
+      - 'posts.json'
+      - 'index.html'
+      - 'posts_*_raw.json'
   workflow_dispatch:
     inputs:
       mode:
