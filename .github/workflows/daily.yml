@@ -1,12 +1,20 @@
-name: 每日情绪分 - 昨日数据
+name: 情绪分采集与出分
 
+# 2026-12-15 重构：
+#   东财对匿名会话做了深页限制（第 6 页起空列表 / 滑块验证），“一次翻 20+ 页抓昨天全天”
+#   已不可行。改为每 30 分钟增量采集最新 5 页（约覆盖最近 4~5 小时），按发帖日期归档
+#   到 raw_days/YYYYMMDD.json；当天结束后由 run_yesterday.py 读采集库出分。
 on:
   schedule:
-    - cron: '0 17 * * *'   # 每天 17:00 UTC = 北京时间凌晨 01:00
-  workflow_dispatch:        # 支持手动触发
+    - cron: '*/30 * * * *'   # 每 30 分钟增量采集（顺带判断是否需要出分）
+  workflow_dispatch:
     inputs:
+      mode:
+        description: 'collect=只采集 / build=只出分 / all=采集+出分'
+        required: false
+        default: 'all'
       date:
-        description: '补跑指定日期 YYYY-MM-DD（留空默认抓昨天）'
+        description: '补跑指定日期 YYYY-MM-DD（留空=自动判断昨天）'
         required: false
         default: ''
 
@@ -20,9 +28,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  analyze:
+  collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 30
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
@@ -39,34 +49,57 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install jieba requests akshare playwright
-          sudo apt-get update -y && sudo apt-get install -y curl 2>/dev/null || true
 
-      - name: 抓取昨日数据 + 情绪分析 + 更新看板
+      - name: 增量采集最新 5 页
+        run: python collect.py --pages 5
+        env:
+          PYTHONIOENCODING: utf-8
+          TZ: Asia/Shanghai
+
+      - name: 判断并出昨日情绪分
         run: |
-          if [ -n "${{ github.event.inputs.date }}" ]; then
-            python run_yesterday.py --date "${{ github.event.inputs.date }}"
-          else
+          MODE="${{ github.event.inputs.mode }}"
+          MODE="${MODE:-all}"
+          DATE="${{ github.event.inputs.date }}"
+          if [ "$MODE" = "collect" ]; then
+            echo "mode=collect，只采集不出分"
+            exit 0
+          fi
+          if [ -n "$DATE" ]; then
+            python run_yesterday.py --date "$DATE"
+          elif python check_build_needed.py; then
             python run_yesterday.py
+          else
+            echo "本期无需出分（已有结果或采集数据不足），等待下一轮"
           fi
         env:
           PYTHONIOENCODING: utf-8
           TZ: Asia/Shanghai
 
       - name: 提交结果
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "每日情绪分: $(TZ=Asia/Shanghai date +%Y-%m-%d)"
+          if git diff --cached --quiet; then
+            echo "无可提交内容"
+            echo "changed=false" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+          git commit -m "增量采集: $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
           git push || echo "无可推送内容"
+          echo "changed=true" >> $GITHUB_OUTPUT
 
       - name: 上传 Pages 产物
+        if: steps.commit.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
 
   deploy:
-    needs: analyze
+    needs: collect
+    if: needs.collect.outputs.changed == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
