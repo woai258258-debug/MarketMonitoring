@@ -1,270 +1,274 @@
 {
   "summary": {
-    "overall_weighted_score": -0.1979,
-    "total_posts": 6449,
-    "valid_posts": 6442,
-    "spam_posts": 7,
-    "bullish_posts": 972,
-    "bearish_posts": 1864,
-    "neutral_posts": 3606,
-    "sentiment_participation": 0.4402,
-    "panic_ratio": 0.6573,
-    "last_updated": "2026-12-11 16:32:08",
+    "overall_weighted_score": -0.0882,
+    "total_posts": 429,
+    "valid_posts": 428,
+    "spam_posts": 1,
+    "bullish_posts": 90,
+    "bearish_posts": 112,
+    "neutral_posts": 226,
+    "sentiment_participation": 0.472,
+    "panic_ratio": 0.5545,
+    "last_updated": "2026-12-16 00:01:37",
     "sources_used": [
       "eastmoney"
     ],
-    "scan_date": "2026-12-10",
-    "crawled_posts": 6449,
-    "window_start": "2026-12-10 00:00",
-    "window_end": "2026-12-11 00:00",
-    "window_hours": "昨日全天",
+    "scan_date": "2026-12-15",
+    "crawled_posts": 429,
+    "window_start": "2026-12-15 00:00",
+    "window_end": "2026-12-16 00:00",
+    "window_hours": "实际覆盖 6.1 小时",
     "top_bullish_words": [
       {
-        "word": "涨",
-        "count": 236
-      },
-      {
-        "word": "反弹",
-        "count": 93
-      },
-      {
-        "word": "上涨",
-        "count": 90
-      },
-      {
-        "word": "放量",
-        "count": 85
-      },
-      {
-        "word": "大涨",
-        "count": 67
-      },
-      {
-        "word": "拉升",
-        "count": 58
-      },
-      {
         "word": "涨停",
-        "count": 55
+        "count": 10
       },
       {
-        "word": "突破",
-        "count": 37
-      },
-      {
-        "word": "冲",
-        "count": 34
-      },
-      {
-        "word": "普涨",
-        "count": 34
-      },
-      {
-        "word": "牛市",
-        "count": 32
-      },
-      {
-        "word": "抄底",
-        "count": 31
+        "word": "连阳",
+        "count": 9
       },
       {
         "word": "利好",
-        "count": 30
+        "count": 7
       },
       {
-        "word": "冲高",
-        "count": 28
+        "word": "上涨",
+        "count": 6
       },
       {
-        "word": "起飞",
-        "count": 26
+        "word": "连板",
+        "count": 6
+      },
+      {
+        "word": "涨",
+        "count": 5
+      },
+      {
+        "word": "抢筹",
+        "count": 5
+      },
+      {
+        "word": "布局",
+        "count": 4
+      },
+      {
+        "word": "新高",
+        "count": 4
+      },
+      {
+        "word": "反弹",
+        "count": 4
+      },
+      {
+        "word": "重仓",
+        "count": 4
+      },
+      {
+        "word": "突破",
+        "count": 4
+      },
+      {
+        "word": "回本",
+        "count": 4
+      },
+      {
+        "word": "买入",
+        "count": 3
+      },
+      {
+        "word": "修复",
+        "count": 3
       }
     ],
     "top_bearish_words": [
       {
         "word": "下跌预期",
-        "count": 733
-      },
-      {
-        "word": "冲高回落",
-        "count": 419
-      },
-      {
-        "word": "高开低走",
-        "count": 282
-      },
-      {
-        "word": "跳水",
-        "count": 174
+        "count": 52
       },
       {
         "word": "量化跌幅",
-        "count": 158
+        "count": 18
+      },
+      {
+        "word": "变盘",
+        "count": 9
+      },
+      {
+        "word": "跌停",
+        "count": 8
       },
       {
         "word": "下跌",
-        "count": 90
+        "count": 8
       },
       {
-        "word": "冲高没量",
-        "count": 86
+        "word": "高开低走",
+        "count": 8
+      },
+      {
+        "word": "跑了",
+        "count": 7
+      },
+      {
+        "word": "出逃",
+        "count": 7
+      },
+      {
+        "word": "冲高回落",
+        "count": 6
+      },
+      {
+        "word": "卖出",
+        "count": 5
+      },
+      {
+        "word": "接盘",
+        "count": 5
+      },
+      {
+        "word": "暴跌",
+        "count": 4
+      },
+      {
+        "word": "调整",
+        "count": 4
+      },
+      {
+        "word": "离场",
+        "count": 3
       },
       {
         "word": "砸盘",
-        "count": 77
-      },
-      {
-        "word": "出货",
-        "count": 69
-      },
-      {
-        "word": "大跌",
-        "count": 59
-      },
-      {
-        "word": "诱多",
-        "count": 51
-      },
-      {
-        "word": "清仓",
-        "count": 50
-      },
-      {
-        "word": "快跑",
-        "count": 44
-      },
-      {
-        "word": "利空",
-        "count": 43
-      },
-      {
-        "word": "完了",
-        "count": 39
+        "count": 3
       }
-    ]
+    ],
+    "coverage_start": "2026-12-15 17:49",
+    "coverage_end": "2026-12-15 23:55",
+    "coverage_hours": 6.1,
+    "data_complete": false
   },
   "top_bullish_words": [
     {
-      "word": "涨",
-      "count": 236
-    },
-    {
-      "word": "反弹",
-      "count": 93
-    },
-    {
-      "word": "上涨",
-      "count": 90
-    },
-    {
-      "word": "放量",
-      "count": 85
-    },
-    {
-      "word": "大涨",
-      "count": 67
-    },
-    {
-      "word": "拉升",
-      "count": 58
-    },
-    {
       "word": "涨停",
-      "count": 55
+      "count": 10
     },
     {
-      "word": "突破",
-      "count": 37
-    },
-    {
-      "word": "冲",
-      "count": 34
-    },
-    {
-      "word": "普涨",
-      "count": 34
-    },
-    {
-      "word": "牛市",
-      "count": 32
-    },
-    {
-      "word": "抄底",
-      "count": 31
+      "word": "连阳",
+      "count": 9
     },
     {
       "word": "利好",
-      "count": 30
+      "count": 7
     },
     {
-      "word": "冲高",
-      "count": 28
+      "word": "上涨",
+      "count": 6
     },
     {
-      "word": "起飞",
-      "count": 26
+      "word": "连板",
+      "count": 6
+    },
+    {
+      "word": "涨",
+      "count": 5
+    },
+    {
+      "word": "抢筹",
+      "count": 5
+    },
+    {
+      "word": "布局",
+      "count": 4
+    },
+    {
+      "word": "新高",
+      "count": 4
+    },
+    {
+      "word": "反弹",
+      "count": 4
+    },
+    {
+      "word": "重仓",
+      "count": 4
+    },
+    {
+      "word": "突破",
+      "count": 4
+    },
+    {
+      "word": "回本",
+      "count": 4
+    },
+    {
+      "word": "买入",
+      "count": 3
+    },
+    {
+      "word": "修复",
+      "count": 3
     }
   ],
   "top_bearish_words": [
     {
       "word": "下跌预期",
-      "count": 733
-    },
-    {
-      "word": "冲高回落",
-      "count": 419
-    },
-    {
-      "word": "高开低走",
-      "count": 282
-    },
-    {
-      "word": "跳水",
-      "count": 174
+      "count": 52
     },
     {
       "word": "量化跌幅",
-      "count": 158
+      "count": 18
+    },
+    {
+      "word": "变盘",
+      "count": 9
+    },
+    {
+      "word": "跌停",
+      "count": 8
     },
     {
       "word": "下跌",
-      "count": 90
+      "count": 8
     },
     {
-      "word": "冲高没量",
-      "count": 86
+      "word": "高开低走",
+      "count": 8
+    },
+    {
+      "word": "跑了",
+      "count": 7
+    },
+    {
+      "word": "出逃",
+      "count": 7
+    },
+    {
+      "word": "冲高回落",
+      "count": 6
+    },
+    {
+      "word": "卖出",
+      "count": 5
+    },
+    {
+      "word": "接盘",
+      "count": 5
+    },
+    {
+      "word": "暴跌",
+      "count": 4
+    },
+    {
+      "word": "调整",
+      "count": 4
+    },
+    {
+      "word": "离场",
+      "count": 3
     },
     {
       "word": "砸盘",
-      "count": 77
-    },
-    {
-      "word": "出货",
-      "count": 69
-    },
-    {
-      "word": "大跌",
-      "count": 59
-    },
-    {
-      "word": "诱多",
-      "count": 51
-    },
-    {
-      "word": "清仓",
-      "count": 50
-    },
-    {
-      "word": "快跑",
-      "count": 44
-    },
-    {
-      "word": "利空",
-      "count": 43
-    },
-    {
-      "word": "完了",
-      "count": 39
+      "count": 3
     }
   ],
   "daily_trends": [
@@ -1082,44 +1086,14 @@
       "date": "2026-12-10",
       "sentiment_score": -0.1979,
       "count": 6442
+    },
+    {
+      "date": "2026-12-15",
+      "sentiment_score": -0.0882,
+      "count": 428
     }
   ],
   "hourly_trends": [
-    {
-      "time": "2026-11-09 00:00",
-      "sentiment_score": -0.2657,
-      "count": 19
-    },
-    {
-      "time": "2026-11-09 01:00",
-      "sentiment_score": 0.0,
-      "count": 3
-    },
-    {
-      "time": "2026-11-09 02:00",
-      "sentiment_score": -0.2525,
-      "count": 4
-    },
-    {
-      "time": "2026-11-09 03:00",
-      "sentiment_score": -0.8032,
-      "count": 4
-    },
-    {
-      "time": "2026-11-09 04:00",
-      "sentiment_score": -0.583,
-      "count": 7
-    },
-    {
-      "time": "2026-11-09 05:00",
-      "sentiment_score": -0.0524,
-      "count": 26
-    },
-    {
-      "time": "2026-11-09 06:00",
-      "sentiment_score": 0.0536,
-      "count": 24
-    },
     {
       "time": "2026-11-09 07:00",
       "sentiment_score": 0.0417,
@@ -4684,19 +4658,54 @@
       "time": "2026-12-10 23:00",
       "sentiment_score": -0.0405,
       "count": 71
+    },
+    {
+      "time": "2026-12-15 17:00",
+      "sentiment_score": -0.0162,
+      "count": 14
+    },
+    {
+      "time": "2026-12-15 18:00",
+      "sentiment_score": -0.0281,
+      "count": 93
+    },
+    {
+      "time": "2026-12-15 19:00",
+      "sentiment_score": -0.0567,
+      "count": 78
+    },
+    {
+      "time": "2026-12-15 20:00",
+      "sentiment_score": -0.197,
+      "count": 66
+    },
+    {
+      "time": "2026-12-15 21:00",
+      "sentiment_score": -0.0452,
+      "count": 83
+    },
+    {
+      "time": "2026-12-15 22:00",
+      "sentiment_score": -0.1518,
+      "count": 47
+    },
+    {
+      "time": "2026-12-15 23:00",
+      "sentiment_score": -0.1522,
+      "count": 47
     }
   ],
   "risk": {
-    "total_score": 40.1,
-    "level": "⚠️ 预警",
-    "advice": "情绪偏悲观，控制仓位、观察企稳",
-    "trade_date": "2026-12-10",
+    "total_score": 45.6,
+    "level": "➖ 中性",
+    "advice": "情绪中性，维持当前策略不动",
+    "trade_date": "2026-12-15",
     "dimensions": {
       "sentiment": {
-        "score": 40.1,
-        "value": -0.1979,
+        "score": 45.6,
+        "value": -0.0882,
         "label": "论坛情绪(昨日窗口)",
-        "detail": "昨日情绪分 -0.1979",
+        "detail": "昨日情绪分 -0.0882",
         "thresholds": {
           "warning": 0.3,
           "danger": 0.5
@@ -4704,11 +4713,12 @@
       }
     },
     "limit_stats": {
-      "up": 59,
-      "down": 1,
-      "bust": 30,
-      "bust_rate": 0.3371,
-      "date": "2026-12-10"
-    }
+      "up": 40,
+      "down": 31,
+      "bust": 28,
+      "bust_rate": 0.4118,
+      "date": "2026-12-15"
+    },
+    "source_note": "当日为增量采集拼接，实际覆盖 12-15 17:49-12-15 23:55（6.1 小时，429 帖）；东财匿名会话第 6 页起被风控，改为每 30 分钟增量累积"
   }
 }
