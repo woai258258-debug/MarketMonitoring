@@ -1,12 +1,14 @@
 name: 情绪分采集与出分
 
 # 2026-12-15 重构：
-#   东财对匿名会话做了深页限制（第 6 页起空列表 / 滑块验证），“一次翻 20+ 页抓昨天全天”
-#   已不可行。改为每 30 分钟增量采集最新 5 页（约覆盖最近 4~5 小时），按发帖日期归档
-#   到 raw_days/YYYYMMDD.json；当天结束后由 run_yesterday.py 读采集库出分。
+#   1. 东财匿名会话深页限制（第 6 页起空列表/滑块），改为每轮抓最新 5 页（覆盖最近 4~5 小时），
+#      按发帖日期归档到 raw_days/YYYYMMDD.json，去重合并；
+#   2. GitHub 定时器在 fork 上极不可靠（实测每天只跑一次且延迟 10+ 小时），
+#      改用“自链式触发”：每轮结束后用 GITHUB_TOKEN 调 workflow_dispatch 唤醒下一轮，
+#      cron 只作为兼容兼盘。
 on:
   schedule:
-    - cron: '*/30 * * * *'   # 每 30 分钟增量采集（顺带判断是否需要出分）
+    - cron: '*/30 * * * *'   # 兵底：链断了也能被定时器拉起来
   push:
     branches: [main]
     paths-ignore:            # 数据提交不触发，避免采集→提交→再采集的死循环
@@ -30,10 +32,11 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write          # 自链式触发下一轮需要
 
 concurrency:
   group: daily-sentiment
-  cancel-in-progress: false
+  cancel-in-progress: true   # 链上新任务接管旧任务，不会堆积
 
 jobs:
   collect:
@@ -116,3 +119,20 @@ jobs:
       - name: 部署到 GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  chain:
+    needs: [collect]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: 等待间隔后自链式触发下一轮
+        run: |
+          sleep 180
+          curl -sS -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/daily.yml/dispatches" \
+            -d '{"ref":"main","inputs":{"mode":"all"}}'
+          echo "已触发下一轮"
