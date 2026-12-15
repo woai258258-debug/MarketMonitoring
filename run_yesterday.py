@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-run_yesterday.py — 每天定时跑"前一天全天"数据（GitHub Actions 用）v5
+run_yesterday.py — 每天定时跑"前一天全天"数据（GitHub Actions 用）v6
+v6（2026-12-15）：配合东财深页风控（第 6 页起不可抓），改为读增量采集库
+  raw_days/YYYYMMDD.json 出分；采集库缺失时回退实时抓取（最多 5 页）。
+  新增覆盖度标记：coverage_start/end/hours、data_complete，数据未覆盖全天时
+  在 risk.source_note 明确标注，不再把半天数据当全天。
 v5（2026-10-01 全面复核修复）：
   1. 日期基准改 beijing_time.now_beijing()（ZoneInfo 硬编码，不依赖 TZ 环境变量）
   2. daily_trends 合并后过滤 > scan_date 的未来日期（防止次日 00:00 边缘帖子污染日线）
@@ -15,7 +19,7 @@ v3 修复（针对 9/29 数据错误）：
   3. risk.trade_date 修正为分析日（day_start），此前误写为窗口末（次日上午）。
 
 流程：
-  1. Playwright+Chrome 抓取东财股吧 [昨天 00:00, 今天 00:00) 窗口帖子
+  1. 读 raw_days/<date>.json（增量采集库），缺失时 Playwright+Chrome 实时抓取
   2. 情绪分析（sentiment_analyzer 增强版 + 合并词库）
   3. AKShare 拉当日涨停/跌停/炸板 → risk.limit_stats
   4. 合并历史 → data.json / posts.json → 生成看板 index.html
@@ -33,7 +37,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from crawl_chrome import crawl_window_requests, parse_number
+from crawl_chrome import MAX_ANON_PAGES, crawl_window_requests, parse_number
 from sentiment_analyzer import SentimentAnalyzer
 from data_store import save_bundle
 from dashboard_generator import DashboardGenerator
@@ -53,6 +57,45 @@ def normalize_posts(posts):
 def load_raw(path):
     posts = json.load(open(path, encoding="utf-8"))
     return normalize_posts(posts)
+
+
+RAW_DIR = ROOT / "raw_days"
+FULL_DAY_POSTS = 3000  # 历史全天帖量约 6000+，低于 3000 视为未覆盖全天
+
+
+def load_day_store(day_start):
+    """读取增量采集库 raw_days/YYYYMMDD.json；不存在返回 (None, path)"""
+    p = RAW_DIR / f"{day_start:%Y%m%d}.json"
+    if not p.exists():
+        return None, p
+    try:
+        posts = json.load(open(p, encoding="utf-8"))
+    except Exception as e:
+        print(f"[采集库] 读取 {p.name} 失败: {e}")
+        return None, p
+    return normalize_posts(posts), p
+
+
+def coverage_of(posts, day_start, day_end):
+    """按帖子时间计算实际覆盖区间（采集库是多次增量拼接，窗口未必满一天）"""
+    dts = []
+    for p in posts:
+        raw = p.get("_dt") or p.get("time") or ""
+        dt = None
+        try:
+            if len(raw) >= 16 and raw[4] == "-":
+                dt = datetime.strptime(raw[:16], "%Y-%m-%d %H:%M")
+            elif len(raw) >= 11:
+                dt = datetime.strptime(f"{day_start.year}-{raw[:11]}", "%Y-%m-%d %H:%M")
+        except Exception:
+            dt = None
+        if dt and day_start <= dt <= day_end:
+            dts.append(dt)
+    if not dts:
+        return None
+    s, e = min(dts), max(dts)
+    return {"start": s.strftime("%Y-%m-%d %H:%M"), "end": e.strftime("%Y-%m-%d %H:%M"),
+            "hours": round((e - s).total_seconds() / 3600, 2)}
 
 
 _TRADE_CAL = None
@@ -129,6 +172,15 @@ def analyze_and_build(posts, day_start, day_end, data_path, posts_path, index_pa
     s["top_bullish_words"] = res["top_bullish_words"]
     s["top_bearish_words"] = res["top_bearish_words"]
 
+    # 采集覆盖度（增量拼接 vs 全天）
+    cov = coverage_of(posts, day_start, day_end)
+    if cov:
+        s["coverage_start"] = cov["start"]
+        s["coverage_end"] = cov["end"]
+        s["coverage_hours"] = cov["hours"]
+        s["window_hours"] = f"实际覆盖 {cov['hours']:.1f} 小时"
+    s["data_complete"] = len(posts) >= FULL_DAY_POSTS
+
     data = json.load(open(data_path, encoding="utf-8")) if data_path.exists() else {"daily_trends": [], "hourly_trends": [], "summary": {}, "top_bullish_words": [], "top_bearish_words": [], "posts": []}
     new_daily = {d["date"]: d for d in res["daily_trends"]}
     merged = []
@@ -182,6 +234,10 @@ def analyze_and_build(posts, day_start, day_end, data_path, posts_path, index_pa
               "signals", "hard_triggers", "source_note"]:
         risk.pop(k, None)
     risk["trade_date"] = day_start.strftime("%Y-%m-%d")  # v3: 修正为分析日
+    if cov and not s.get("data_complete"):
+        risk["source_note"] = (f"当日为增量采集拼接，实际覆盖 {cov['start'][5:]}-{cov['end'][5:]}"
+                               f"（{cov['hours']:.1f} 小时，{len(posts)} 帖）；"
+                               f"东财匿名会话第 {MAX_ANON_PAGES + 1} 页起被风控，改为每 30 分钟增量累积")
     risk["level"] = lvl
     risk["advice"] = adv
     risk["total_score"] = round(50 + sc * 50, 1)
@@ -290,26 +346,23 @@ def main():
     if args.posts:
         posts = load_raw(args.posts)
     else:
-        print(f"[抓取] 窗口 {day_start.strftime('%Y-%m-%d %H:%M')} ~ {day_end.strftime('%Y-%m-%d %H:%M')}")
-        posts, meta = crawl_window_requests(day_start, end_dt=day_end)
-        if meta.get("intercepted") and len(posts) >= 100:
-            # 部分数据：拦截前已抓到足够帖子，用真实数据分析（半程数据）
-            print(f"[警告] 抓取被风控拦截，但已获得 {len(posts)} 条部分数据，继续分析")
-        elif meta.get("intercepted"):
-            print("[失败] Playwright/Chrome 通道不可用且数据不足")
-            if degrade_with_existing(data_path, index_path, day_start, day_end):
-                print("[降级完成] 看板已用历史数据重建，流程正常结束")
-                return 0
-            return 2
-        if not posts:
-            print("[失败] 窗口内没有帖子（0 条）")
-            if degrade_with_existing(data_path, index_path, day_start, day_end):
-                print("[降级完成] 看板已用历史数据重建，流程正常结束")
-                return 0
-            return 2
-        raw_path = ROOT / f"posts_{day_start.strftime('%Y%m%d')}_raw.json"
-        json.dump(posts, open(raw_path, "w", encoding="utf-8"), ensure_ascii=False)
-        print(f"[抓取] 已保存原始数据 {raw_path}")
+        store_posts, store_path = load_day_store(day_start)
+        if store_posts:
+            print(f"[采集库] 使用 raw_days/{store_path.name}: {len(store_posts)} 条（跳过实时抓取）")
+            posts = store_posts
+        else:
+            print(f"[采集库] 无 raw_days/{store_path.name}，回退实时抓取（最多 {MAX_ANON_PAGES} 页）")
+            print(f"[抓取] 窗口 {day_start.strftime('%Y-%m-%d %H:%M')} ~ {day_end.strftime('%Y-%m-%d %H:%M')}")
+            posts, meta = crawl_window_requests(day_start, end_dt=day_end)
+            if not posts:
+                print("[失败] 窗口内没有帖子（0 条）")
+                if degrade_with_existing(data_path, index_path, day_start, day_end):
+                    print("[降级完成] 看板已用历史数据重建，流程正常结束")
+                    return 0
+                return 2
+            raw_path = ROOT / f"posts_{day_start.strftime('%Y%m%d')}_raw.json"
+            json.dump(posts, open(raw_path, "w", encoding="utf-8"), ensure_ascii=False)
+            print(f"[抓取] 已保存原始数据 {raw_path}")
 
     posts = normalize_posts(posts)
 
