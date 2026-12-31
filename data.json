@@ -1,274 +1,274 @@
 {
   "summary": {
-    "overall_weighted_score": -0.2592,
-    "total_posts": 7434,
-    "valid_posts": 7431,
-    "spam_posts": 3,
-    "bullish_posts": 1026,
-    "bearish_posts": 2196,
-    "neutral_posts": 4209,
-    "sentiment_participation": 0.4336,
-    "panic_ratio": 0.6816,
-    "last_updated": "2026-12-31 00:06:35",
+    "overall_weighted_score": -0.0945,
+    "total_posts": 6096,
+    "valid_posts": 6083,
+    "spam_posts": 13,
+    "bullish_posts": 1074,
+    "bearish_posts": 1470,
+    "neutral_posts": 3539,
+    "sentiment_participation": 0.4182,
+    "panic_ratio": 0.5778,
+    "last_updated": "2027-01-01 00:15:14",
     "sources_used": [
       "eastmoney"
     ],
-    "scan_date": "2026-12-30",
-    "crawled_posts": 7434,
-    "window_start": "2026-12-30 00:00",
-    "window_end": "2026-12-31 00:00",
-    "window_hours": "实际覆盖 23.9 小时",
+    "scan_date": "2026-12-31",
+    "crawled_posts": 6096,
+    "window_start": "2026-12-31 00:00",
+    "window_end": "2027-01-01 00:00",
+    "window_hours": "实际覆盖 24.0 小时",
     "top_bullish_words": [
       {
         "word": "涨",
-        "count": 292
-      },
-      {
-        "word": "大涨",
-        "count": 111
-      },
-      {
-        "word": "利好",
-        "count": 82
+        "count": 223
       },
       {
         "word": "上涨",
-        "count": 74
+        "count": 87
       },
       {
-        "word": "放量",
-        "count": 69
-      },
-      {
-        "word": "拉升",
-        "count": 61
-      },
-      {
-        "word": "反弹",
-        "count": 54
-      },
-      {
-        "word": "新高",
-        "count": 51
+        "word": "红包",
+        "count": 85
       },
       {
         "word": "涨停",
-        "count": 50
+        "count": 80
       },
       {
-        "word": "护盘",
-        "count": 41
+        "word": "站上",
+        "count": 62
+      },
+      {
+        "word": "大涨",
+        "count": 56
+      },
+      {
+        "word": "反弹",
+        "count": 51
+      },
+      {
+        "word": "放量",
+        "count": 49
       },
       {
         "word": "红盘",
+        "count": 48
+      },
+      {
+        "word": "拉升",
+        "count": 46
+      },
+      {
+        "word": "普涨",
+        "count": 37
+      },
+      {
+        "word": "冲",
         "count": 36
       },
       {
         "word": "牛市",
-        "count": 35
+        "count": 36
       },
       {
-        "word": "抄底",
-        "count": 31
+        "word": "开门红",
+        "count": 29
       },
       {
-        "word": "赚钱",
-        "count": 31
-      },
-      {
-        "word": "买入",
-        "count": 25
+        "word": "利好",
+        "count": 27
       }
     ],
     "top_bearish_words": [
       {
         "word": "下跌预期",
-        "count": 1314
+        "count": 712
       },
       {
         "word": "量化跌幅",
-        "count": 343
-      },
-      {
-        "word": "下跌",
-        "count": 299
-      },
-      {
-        "word": "大跌",
-        "count": 97
-      },
-      {
-        "word": "退市",
-        "count": 68
-      },
-      {
-        "word": "做空",
-        "count": 65
-      },
-      {
-        "word": "跌停",
-        "count": 64
-      },
-      {
-        "word": "清仓",
-        "count": 61
-      },
-      {
-        "word": "暴跌",
-        "count": 57
-      },
-      {
-        "word": "不玩了",
-        "count": 56
-      },
-      {
-        "word": "跌成",
-        "count": 48
-      },
-      {
-        "word": "讽-涨",
-        "count": 47
-      },
-      {
-        "word": "冲高回落",
-        "count": 42
+        "count": 174
       },
       {
         "word": "跳水",
-        "count": 38
+        "count": 109
+      },
+      {
+        "word": "下跌",
+        "count": 74
+      },
+      {
+        "word": "冲高回落",
+        "count": 57
+      },
+      {
+        "word": "大跌",
+        "count": 54
+      },
+      {
+        "word": "清仓",
+        "count": 47
+      },
+      {
+        "word": "砸盘",
+        "count": 43
+      },
+      {
+        "word": "没量",
+        "count": 41
       },
       {
         "word": "量化亏损",
-        "count": 36
+        "count": 40
+      },
+      {
+        "word": "做空",
+        "count": 39
+      },
+      {
+        "word": "破位整数",
+        "count": 31
+      },
+      {
+        "word": "暴跌",
+        "count": 30
+      },
+      {
+        "word": "退市",
+        "count": 29
+      },
+      {
+        "word": "空仓",
+        "count": 29
       }
     ],
-    "coverage_start": "2026-12-30 00:00",
-    "coverage_end": "2026-12-30 23:56",
-    "coverage_hours": 23.93,
+    "coverage_start": "2026-12-31 00:00",
+    "coverage_end": "2026-12-31 23:59",
+    "coverage_hours": 23.98,
     "data_complete": true
   },
   "top_bullish_words": [
     {
       "word": "涨",
-      "count": 292
-    },
-    {
-      "word": "大涨",
-      "count": 111
-    },
-    {
-      "word": "利好",
-      "count": 82
+      "count": 223
     },
     {
       "word": "上涨",
-      "count": 74
+      "count": 87
     },
     {
-      "word": "放量",
-      "count": 69
-    },
-    {
-      "word": "拉升",
-      "count": 61
-    },
-    {
-      "word": "反弹",
-      "count": 54
-    },
-    {
-      "word": "新高",
-      "count": 51
+      "word": "红包",
+      "count": 85
     },
     {
       "word": "涨停",
-      "count": 50
+      "count": 80
     },
     {
-      "word": "护盘",
-      "count": 41
+      "word": "站上",
+      "count": 62
+    },
+    {
+      "word": "大涨",
+      "count": 56
+    },
+    {
+      "word": "反弹",
+      "count": 51
+    },
+    {
+      "word": "放量",
+      "count": 49
     },
     {
       "word": "红盘",
+      "count": 48
+    },
+    {
+      "word": "拉升",
+      "count": 46
+    },
+    {
+      "word": "普涨",
+      "count": 37
+    },
+    {
+      "word": "冲",
       "count": 36
     },
     {
       "word": "牛市",
-      "count": 35
+      "count": 36
     },
     {
-      "word": "抄底",
-      "count": 31
+      "word": "开门红",
+      "count": 29
     },
     {
-      "word": "赚钱",
-      "count": 31
-    },
-    {
-      "word": "买入",
-      "count": 25
+      "word": "利好",
+      "count": 27
     }
   ],
   "top_bearish_words": [
     {
       "word": "下跌预期",
-      "count": 1314
+      "count": 712
     },
     {
       "word": "量化跌幅",
-      "count": 343
-    },
-    {
-      "word": "下跌",
-      "count": 299
-    },
-    {
-      "word": "大跌",
-      "count": 97
-    },
-    {
-      "word": "退市",
-      "count": 68
-    },
-    {
-      "word": "做空",
-      "count": 65
-    },
-    {
-      "word": "跌停",
-      "count": 64
-    },
-    {
-      "word": "清仓",
-      "count": 61
-    },
-    {
-      "word": "暴跌",
-      "count": 57
-    },
-    {
-      "word": "不玩了",
-      "count": 56
-    },
-    {
-      "word": "跌成",
-      "count": 48
-    },
-    {
-      "word": "讽-涨",
-      "count": 47
-    },
-    {
-      "word": "冲高回落",
-      "count": 42
+      "count": 174
     },
     {
       "word": "跳水",
-      "count": 38
+      "count": 109
+    },
+    {
+      "word": "下跌",
+      "count": 74
+    },
+    {
+      "word": "冲高回落",
+      "count": 57
+    },
+    {
+      "word": "大跌",
+      "count": 54
+    },
+    {
+      "word": "清仓",
+      "count": 47
+    },
+    {
+      "word": "砸盘",
+      "count": 43
+    },
+    {
+      "word": "没量",
+      "count": 41
     },
     {
       "word": "量化亏损",
-      "count": 36
+      "count": 40
+    },
+    {
+      "word": "做空",
+      "count": 39
+    },
+    {
+      "word": "破位整数",
+      "count": 31
+    },
+    {
+      "word": "暴跌",
+      "count": 30
+    },
+    {
+      "word": "退市",
+      "count": 29
+    },
+    {
+      "word": "空仓",
+      "count": 29
     }
   ],
   "daily_trends": [
@@ -1169,126 +1169,6 @@
     }
   ],
   "hourly_trends": [
-    {
-      "time": "2026-11-24 06:00",
-      "sentiment_score": 0.1719,
-      "count": 78
-    },
-    {
-      "time": "2026-11-24 07:00",
-      "sentiment_score": -0.0973,
-      "count": 157
-    },
-    {
-      "time": "2026-11-24 08:00",
-      "sentiment_score": 0.0214,
-      "count": 329
-    },
-    {
-      "time": "2026-11-24 09:00",
-      "sentiment_score": -0.2504,
-      "count": 1478
-    },
-    {
-      "time": "2026-11-24 10:00",
-      "sentiment_score": -0.3609,
-      "count": 2092
-    },
-    {
-      "time": "2026-11-24 11:00",
-      "sentiment_score": -0.4105,
-      "count": 2462
-    },
-    {
-      "time": "2026-11-24 12:00",
-      "sentiment_score": -0.3194,
-      "count": 346
-    },
-    {
-      "time": "2026-11-24 13:00",
-      "sentiment_score": -0.3281,
-      "count": 1920
-    },
-    {
-      "time": "2026-11-24 14:00",
-      "sentiment_score": -0.3319,
-      "count": 3814
-    },
-    {
-      "time": "2026-11-24 15:00",
-      "sentiment_score": -0.2826,
-      "count": 749
-    },
-    {
-      "time": "2026-11-24 16:00",
-      "sentiment_score": -0.2224,
-      "count": 231
-    },
-    {
-      "time": "2026-11-24 17:00",
-      "sentiment_score": -0.2097,
-      "count": 200
-    },
-    {
-      "time": "2026-11-24 18:00",
-      "sentiment_score": -0.4418,
-      "count": 183
-    },
-    {
-      "time": "2026-11-24 19:00",
-      "sentiment_score": -0.2732,
-      "count": 160
-    },
-    {
-      "time": "2026-11-24 20:00",
-      "sentiment_score": -0.2384,
-      "count": 102
-    },
-    {
-      "time": "2026-11-24 21:00",
-      "sentiment_score": -0.4805,
-      "count": 109
-    },
-    {
-      "time": "2026-11-24 22:00",
-      "sentiment_score": -0.4187,
-      "count": 114
-    },
-    {
-      "time": "2026-11-24 23:00",
-      "sentiment_score": -0.4122,
-      "count": 108
-    },
-    {
-      "time": "2026-11-25 00:00",
-      "sentiment_score": -0.5492,
-      "count": 54
-    },
-    {
-      "time": "2026-11-25 01:00",
-      "sentiment_score": -0.2886,
-      "count": 18
-    },
-    {
-      "time": "2026-11-25 02:00",
-      "sentiment_score": -0.2652,
-      "count": 9
-    },
-    {
-      "time": "2026-11-25 03:00",
-      "sentiment_score": 0.1689,
-      "count": 9
-    },
-    {
-      "time": "2026-11-25 04:00",
-      "sentiment_score": -0.0124,
-      "count": 15
-    },
-    {
-      "time": "2026-11-25 05:00",
-      "sentiment_score": -0.4091,
-      "count": 30
-    },
     {
       "time": "2026-11-25 06:00",
       "sentiment_score": -0.0863,
@@ -4768,19 +4648,139 @@
       "time": "2026-12-30 23:00",
       "sentiment_score": -0.5213,
       "count": 59
+    },
+    {
+      "time": "2027-12-31 00:00",
+      "sentiment_score": -0.1186,
+      "count": 30
+    },
+    {
+      "time": "2027-12-31 01:00",
+      "sentiment_score": -0.181,
+      "count": 24
+    },
+    {
+      "time": "2027-12-31 02:00",
+      "sentiment_score": -0.2653,
+      "count": 14
+    },
+    {
+      "time": "2027-12-31 03:00",
+      "sentiment_score": -0.7013,
+      "count": 12
+    },
+    {
+      "time": "2027-12-31 04:00",
+      "sentiment_score": -0.143,
+      "count": 13
+    },
+    {
+      "time": "2027-12-31 05:00",
+      "sentiment_score": 0.0743,
+      "count": 23
+    },
+    {
+      "time": "2027-12-31 06:00",
+      "sentiment_score": -0.2233,
+      "count": 54
+    },
+    {
+      "time": "2027-12-31 07:00",
+      "sentiment_score": -0.1807,
+      "count": 78
+    },
+    {
+      "time": "2027-12-31 08:00",
+      "sentiment_score": -0.1097,
+      "count": 238
+    },
+    {
+      "time": "2027-12-31 09:00",
+      "sentiment_score": -0.2519,
+      "count": 882
+    },
+    {
+      "time": "2027-12-31 10:00",
+      "sentiment_score": -0.1163,
+      "count": 955
+    },
+    {
+      "time": "2027-12-31 11:00",
+      "sentiment_score": -0.1852,
+      "count": 639
+    },
+    {
+      "time": "2027-12-31 12:00",
+      "sentiment_score": 0.1777,
+      "count": 179
+    },
+    {
+      "time": "2027-12-31 13:00",
+      "sentiment_score": -0.1416,
+      "count": 985
+    },
+    {
+      "time": "2027-12-31 14:00",
+      "sentiment_score": -0.0223,
+      "count": 1035
+    },
+    {
+      "time": "2027-12-31 15:00",
+      "sentiment_score": 0.1598,
+      "count": 350
+    },
+    {
+      "time": "2027-12-31 16:00",
+      "sentiment_score": 0.0855,
+      "count": 138
+    },
+    {
+      "time": "2027-12-31 17:00",
+      "sentiment_score": 0.0262,
+      "count": 97
+    },
+    {
+      "time": "2027-12-31 18:00",
+      "sentiment_score": 0.0749,
+      "count": 70
+    },
+    {
+      "time": "2027-12-31 19:00",
+      "sentiment_score": 0.0236,
+      "count": 53
+    },
+    {
+      "time": "2027-12-31 20:00",
+      "sentiment_score": -0.3504,
+      "count": 68
+    },
+    {
+      "time": "2027-12-31 21:00",
+      "sentiment_score": -0.1936,
+      "count": 52
+    },
+    {
+      "time": "2027-12-31 22:00",
+      "sentiment_score": 0.1868,
+      "count": 54
+    },
+    {
+      "time": "2027-12-31 23:00",
+      "sentiment_score": -0.0001,
+      "count": 40
     }
   ],
   "risk": {
-    "total_score": 37.0,
-    "level": "⚠️ 预警",
-    "advice": "情绪偏悲观，控制仓位、观察企稳",
-    "trade_date": "2026-12-30",
+    "total_score": 45.3,
+    "level": "➖ 中性",
+    "advice": "情绪中性，维持当前策略不动",
+    "trade_date": "2026-12-31",
     "dimensions": {
       "sentiment": {
-        "score": 37.0,
-        "value": -0.2592,
+        "score": 45.3,
+        "value": -0.0945,
         "label": "论坛情绪(昨日窗口)",
-        "detail": "昨日情绪分 -0.2592",
+        "detail": "昨日情绪分 -0.0945",
         "thresholds": {
           "warning": 0.3,
           "danger": 0.5
@@ -4788,11 +4788,11 @@
       }
     },
     "limit_stats": {
-      "up": 41,
-      "down": 47,
+      "up": 77,
+      "down": 16,
       "bust": 18,
-      "bust_rate": 0.3051,
-      "date": "2026-12-30"
+      "bust_rate": 0.1895,
+      "date": "2026-12-31"
     }
   }
 }
