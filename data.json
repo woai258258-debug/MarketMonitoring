@@ -1,20 +1,20 @@
 {
   "summary": {
-    "overall_weighted_score": -0.0945,
-    "total_posts": 6096,
-    "valid_posts": 6083,
+    "overall_weighted_score": -0.0944,
+    "total_posts": 6097,
+    "valid_posts": 6084,
     "spam_posts": 13,
     "bullish_posts": 1074,
     "bearish_posts": 1470,
-    "neutral_posts": 3539,
-    "sentiment_participation": 0.4182,
+    "neutral_posts": 3540,
+    "sentiment_participation": 0.4181,
     "panic_ratio": 0.5778,
-    "last_updated": "2027-01-01 07:32:09",
+    "last_updated": "2027-01-01 07:53:14",
     "sources_used": [
       "eastmoney"
     ],
     "scan_date": "2026-12-31",
-    "crawled_posts": 6096,
+    "crawled_posts": 6097,
     "window_start": "2026-12-31 00:00",
     "window_end": "2027-01-01 00:00",
     "window_hours": "实际覆盖 24.0 小时",
@@ -4751,8 +4751,8 @@
     },
     {
       "time": "2027-12-31 20:00",
-      "sentiment_score": -0.3504,
-      "count": 68
+      "sentiment_score": -0.3438,
+      "count": 69
     },
     {
       "time": "2027-12-31 21:00",
@@ -4778,9 +4778,9 @@
     "dimensions": {
       "sentiment": {
         "score": 45.3,
-        "value": -0.0945,
+        "value": -0.0944,
         "label": "论坛情绪(昨日窗口)",
-        "detail": "昨日情绪分 -0.0945",
+        "detail": "昨日情绪分 -0.0944",
         "thresholds": {
           "warning": 0.3,
           "danger": 0.5
